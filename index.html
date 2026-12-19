@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#7C4DFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1017" media="(prefers-color-scheme: dark)">
+
+    <title>MemoryFix — Fix Exported Snapchat Memories Dates, GPS, Captions &amp; Split Videos</title>
+    <meta name="description" content="Restore original EXIF capture dates, GPS locations, caption overlays, and split 10-second videos from exported Snapchat mydata.zip files directly on Android. 100% on-device media processing — no PC, scripts, or login needed.">
+    <meta name="keywords" content="snapchat memories wrong date google photos, fix snapchat export dates exif, memories_history.json fixer, merge snapchat caption overlays png, snapchat export black squares, stitch 10 second split snapchat videos, mydata.zip fixer android, restore snapchat gps location, memoryfix">
+    <meta name="author" content="apadev232228">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="google-site-verification" content="5i9Sr2KWv2fs5mSP-eMxf5P9d1y-IL06rsnDAJZfU6o" />
+    <link rel="canonical" href="https://apadev232228-commits.github.io/MemoryFix/">
+
+    <!-- App Links / Open Graph / Twitter -->
+    <meta property="al:android:url" content="market://details?id=com.apadev.memoryfix">
+    <meta property="al:android:package" content="com.apadev.memoryfix">
+    <meta property="al:android:app_name" content="MemoryFix">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MemoryFix">
+    <meta property="og:title" content="MemoryFix — Fix Exported Snapchat Memories Timeline on Android">
+    <meta property="og:description" content="1-Click fix for exported Snapchat ZIP archives: restore exact EXIF dates, GPS locations, captions &amp; stickers, and multi-part videos right on your phone.">
+    <meta property="og:url" content="https://apadev232228-commits.github.io/MemoryFix/">
+    <meta property="og:image" content="https://apadev232228-commits.github.io/MemoryFix/feature-graphic.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="MemoryFix Android app restoring exported Snapchat Memories timeline, GPS locations, and captions">
+    <meta property="og:locale" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MemoryFix — Fix Exported Snapchat Memories Dates, GPS &amp; Overlays">
+    <meta name="twitter:description" content="No PC or Python scripts. Select your exported mydata.zip directly on Android and restore your gallery timeline.">
+    <meta name="twitter:image" content="https://apadev232228-commits.github.io/MemoryFix/feature-graphic.jpg">
+
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="icon" type="image/png" sizes="512x512" href="./app-icon.png">
+    <link rel="apple-touch-icon" href="./app-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <link rel="alternate" type="text/markdown" title="LLM App Summary" href="./llms.txt">
+    <link rel="preload" as="image" href="./feature-graphic.jpg" fetchpriority="high">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Structured Data: SoftwareApplication + HowTo + FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "MemoryFix: Fix Photos Timeline",
+          "alternateName": ["MemoryFix", "MemoryFix Export Restorer"],
+          "operatingSystem": "Android 8.0+",
+          "applicationCategory": "UtilitiesApplication",
+          "applicationSubCategory": "Photo & Video Metadata Utility",
+          "url": "https://apadev232228-commits.github.io/MemoryFix/",
+          "sameAs": [
+            "https://play.google.com/store/apps/details?id=com.apadev.memoryfix"
+          ],
+          "downloadUrl": "https://play.google.com/store/apps/details?id=com.apadev.memoryfix",
+          "installUrl": "https://play.google.com/store/apps/details?id=com.apadev.memoryfix",
+          "softwareVersion": "1.0.16",
+          "keywords": "snapchat memories wrong date google photos, memories_history.json exif fix, merge snapchat captions png, stitch 10 second snapchat videos, restore snapchat gps map, mydata zip android",
+          "image": "https://apadev232228-commits.github.io/MemoryFix/app-icon.png",
+          "screenshot": [
+            "https://apadev232228-commits.github.io/MemoryFix/screenshot-01-hero.jpg",
+            "https://apadev232228-commits.github.io/MemoryFix/screenshot-02-timeline.jpg",
+            "https://apadev232228-commits.github.io/MemoryFix/screenshot-03-zip.jpg",
+            "https://apadev232228-commits.github.io/MemoryFix/screenshot-04-overlays.jpg",
+            "https://apadev232228-commits.github.io/MemoryFix/screenshot-05-stitch.jpg",
+            "https://apadev232228-commits.github.io/MemoryFix/screenshot-06-privacy.jpg"
+          ],
+          "description": "Independent Android utility that parses exported Snapchat mydata.zip files (memories_history.json) strictly on-device to restore EXIF/QuickTime capture dates, embed GPS coordinates, composite caption and sticker overlays, stitch 10-second split video stories, and clean duplicate copies.",
+          "featureList": [
+            "Original EXIF DateTimeOriginal & QuickTime MP4 timestamp restoration with timezone conversion",
+            "GPS coordinate embedding plus smart 30-minute surrounding location fill",
+            "Direct multi-part ZIP streaming with zero manual unzipping",
+            "Hardware-accelerated photo & optional video sticker/caption overlay compositing",
+            "Lossless stitching for split 10-second continuous video clips",
+            "Smart duplicate elimination across multi-part archives",
+            "100% on-device media processing with no Snapchat login"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          "author": {
+            "@type": "Organization",
+            "name": "apadev232228",
+            "email": "apadev232228@gmail.com"
+          }
+        },
+        {
+          "@type": "HowTo",
+          "name": "How to Fix Exported Snapchat Memories Dates and Overlays on Android",
+          "description": "Restore original capture dates, GPS locations, captions, and split videos directly from your downloaded Snapchat My Data ZIP without a PC.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "name": "Export Your Memories from Snapchat",
+              "text": "Open Snapchat Settings > My Data (or accounts.snapchat.com), enable Memories and Export JSON Files, submit the export request, and download the mydata~.zip file(s) to your phone."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Select Your ZIP File(s) in MemoryFix",
+              "text": "Open MemoryFix, tap Select Snapchat ZIP(s), and pick one or all split ZIP parts directly without unzipping them first."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Tap Fix My Memories",
+              "text": "Choose your local timezone and optional enhancements (GPS, Stitch Multi-Part Videos, Overlays, Clean Duplicates), then tap Fix My Memories. Restored files save to Pictures/Snapchat Memories."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why do my exported Snapchat Memories all show today's date in Google Photos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "When you export Snapchat My Data, capture timestamps and GPS coordinates are placed in an external memories_history.json file instead of inside the JPEG EXIF or MP4 metadata. Google Photos reads internal file metadata and falls back to the download date. MemoryFix embeds the exact timestamp back into every photo and video."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the extra PNG or black-square overlay files in my Snapchat export?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Captions, drawings, lenses, and stickers are often exported as separate transparent PNG overlay files rather than merged into the image. MemoryFix automatically pairs each overlay with its matching snap and composites them cleanly back together."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why did my long videos split into 10-second clips, and can MemoryFix combine them?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Snapchat historically exported multi-snap recordings as separate 10-second segments. MemoryFix detects sequential clips belonging to the same continuous story and losslessly stitches them into one uninterrupted MP4 video."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does MemoryFix upload my photos or require my Snapchat password? What about ads & analytics?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Never for your media. MemoryFix never asks for your Snapchat login and never uploads ZIP archives, photos, videos, or GPS coordinates to any server — all parsing, EXIF patching, overlay rendering, and video stitching run strictly on-device. Internet access is used only for optional free-tier Google AdMob ads (with EU/UK UMP GDPR consent; removed in Lifetime Pro), anonymous Firebase Analytics/Crashlytics diagnostics, Google Play Billing, and optional feedback submissions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why didn't Google Photos update dates immediately after MemoryFix finished?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Restored media is written to Internal Storage > Pictures > Snapchat Memories and indexed via Android MediaStore, but gallery apps like Google Photos can take a few minutes to re-index large batches. Waiting briefly or restarting your phone triggers an immediate refresh."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is MemoryFix free to use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. MemoryFix restores up to 2,500 memories per batch for free (ad-supported, with optional rewarded-ad unlocks for Pro options). An optional one-time Lifetime Pro upgrade removes batch limits and all ads with no recurring subscription."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --bg-card: #F1F5F9;
+            --border: #E2E8F0;
+            --primary: #6D28D9;
+            --primary-bright: #7C4DFF;
+            --accent: #059669;
+            --gold: #D97706;
+            --danger: #DC2626;
+            --text: #0F172A;
+            --muted: #475569;
+            --subtle: #64748B;
+            --glow: rgba(109, 40, 217, 0.12);
+            --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-page: #0B0E14;
+                --bg-surface: #141923;
+                --bg-card: #1B2230;
+                --border: #252E40;
+                --primary: #8B5CF6;
+                --primary-bright: #7C4DFF;
+                --accent: #00E676;
+                --gold: #FBBF24;
+                --danger: #F87171;
+                --text: #F1F5F9;
+                --muted: #94A3B8;
+                --subtle: #64748B;
+                --glow: rgba(124, 77, 255, 0.20);
+                --shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+            }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at 50% 0%, var(--glow), transparent 46%), var(--bg-page);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+        /* Sticky Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 68px;
+            gap: 14px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.08rem;
+            color: var(--text);
+            text-decoration: none !important;
+        }
+        .brand img { width: 36px; height: 36px; border-radius: 10px; }
+        .nav-links {
+            display: none;
+            gap: 22px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+        .nav-links a { color: var(--muted); }
+        .nav-links a:hover { color: var(--text); text-decoration: none; }
+        @media (min-width: 860px) { .nav-links { display: flex; } }
+
+        .btn-play {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #6D28D9, #7C4DFF);
+            color: #FFFFFF !important;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 10px 18px;
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(124, 77, 255, 0.30);
+            transition: transform 0.16s ease;
+            white-space: nowrap;
+            text-decoration: none !important;
+        }
+        .btn-play:hover { transform: translateY(-1px); }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--bg-surface);
+            color: var(--text) !important;
+            border: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 10px 18px;
+            border-radius: 999px;
+            text-decoration: none !important;
+        }
+        .btn-secondary:hover { border-color: var(--primary); }
+
+        /* Hero */
+        .hero { padding: 56px 0 44px; text-align: center; }
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--glow);
+            color: var(--primary);
+            border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 4.4vw, 3.15rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            max-width: 820px;
+            margin: 0 auto 16px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-bright), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p.lead {
+            font-size: clamp(1rem, 1.8vw, 1.15rem);
+            color: var(--muted);
+            max-width: 700px;
+            margin: 0 auto 28px;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .trust-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 22px;
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin-bottom: 34px;
+        }
+        .trust-strip span { display: inline-flex; align-items: center; gap: 6px; }
+        .hero-graphic {
+            max-width: 880px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        .hero-graphic img { width: 100%; height: auto; display: block; }
+
+        /* Sections */
+        section { padding: 48px 0; }
+        .section-head { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+        .section-kicker {
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .section-head h2 {
+            font-size: clamp(1.5rem, 3vw, 2.15rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+        .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--glow);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+        }
+        .card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+        .card p { font-size: 0.92rem; color: var(--muted); }
+
+        .problem-card { border-top: 3px solid var(--danger); }
+        .solution-card { border-top: 3px solid var(--accent); }
+
+        /* Screenshots */
+        .shots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .shot-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .shot-card img { width: 100%; height: auto; border-radius: 12px; display: block; }
+        .shot-card span {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        /* Comparison Table */
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.9rem; }
+        th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--bg-card); font-weight: 700; font-size: 0.85rem; }
+        th.highlight, td.highlight {
+            background: color-mix(in srgb, var(--primary) 10%, var(--bg-surface));
+            font-weight: 700;
+        }
+        tr:last-child td { border-bottom: none; }
+        .yes { color: var(--accent); font-weight: 700; }
+        .no { color: var(--muted); }
+
+        /* Steps */
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6D28D9, #7C4DFF);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        /* Guides */
+        .guide-link {
+            display: block;
+            color: inherit;
+            text-decoration: none !important;
+            transition: border-color 0.16s ease, transform 0.16s ease;
+        }
+        .guide-link:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .guide-cta { display: inline-block; margin-top: 10px; font-size: 0.86rem; font-weight: 700; color: var(--primary); }
+
+        /* FAQ */
+        .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+        details.faq-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 20px;
+        }
+        details.faq-item summary {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.98rem;
+            list-style: none;
+        }
+        details.faq-item p { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            padding: 36px 0 48px;
+            border-top: 1px solid var(--border);
+            color: var(--subtle);
+            font-size: 0.86rem;
+        }
+        .footer-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+        .footer-links a { color: var(--muted); }
+        .disclaimer {
+            padding-top: 16px;
+            border-top: 1px dashed var(--border);
+            font-size: 0.78rem;
+            line-height: 1.55;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-row">
+            <a class="brand" href="./">
+                <img src="./app-icon.png" alt="MemoryFix app icon" width="36" height="36">
+                <span>MemoryFix</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#compare">Compare</a>
+                <a href="#guides">Guides</a>
+                <a href="#faq">FAQ</a>
+                <a href="./privacy.html">Privacy</a>
+            </nav>
+            <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.apadev.memoryfix&referrer=utm_source%3Dwebsite%26utm_medium%3Dheader_cta" target="_blank" rel="noopener noreferrer">
+                Get on Google Play
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <div class="pill-badge">On-Device EXIF &amp; Archive Restorer for Android</div>
+                <h1>Restore Your Exported Snapchat Memories <span class="gradient-text">Timeline in 1 Click</span></h1>
+                <p class="lead">Fix wrong &ldquo;today&rdquo; dates in Google Photos, embed GPS map pins, merge separate caption/sticker PNG overlays, and stitch split 10-second videos directly from your downloaded <code>mydata~.zip</code> — with <strong>no PC, no Python scripts, and no account login</strong>.</p>
+
+                <div class="hero-actions">
+                    <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.apadev.memoryfix&referrer=utm_source%3Dwebsite%26utm_medium%3Dhero_cta" target="_blank" rel="noopener noreferrer">
+                        Download on Google Play
+                    </a>
+                    <a class="btn-secondary" href="#how-it-works">See 3-Step Guide</a>
+                </div>
+
+                <div class="trust-strip">
+                    <span>🔒 Media processed 100% on your phone</span>
+                    <span>📦 Streams multi-part ZIPs directly</span>
+                    <span>🔑 Zero Snapchat password required</span>
+                    <span>🌍 Localized in 27 languages</span>
+                </div>
+
+                <div class="hero-graphic">
+                    <img src="./feature-graphic.jpg" alt="MemoryFix restoring exported Snapchat dates, GPS locations, captions, and stitched videos" width="1024" height="500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Raw Exports Break -->
+        <section>
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-kicker">The Export Problem</div>
+                    <h2>Why Raw Snapchat &ldquo;My Data&rdquo; Exports Break Your Gallery</h2>
+                    <p>When you download your memories archive, the media files inside do not match what you originally saved.</p>
+                </div>
+                <div class="grid-3">
+                    <article class="card problem-card">
+                        <div class="card-icon">📅</div>
+                        <h3>Years Clumped Under &ldquo;Today&rdquo;</h3>
+                        <p>True capture timestamps and GPS coordinates live inside an external <code>memories_history.json</code> index instead of JPEG EXIF or MP4 tags, so Google Photos sorts everything by download date.</p>
+                    </article>
+                    <article class="card problem-card">
+                        <div class="card-icon">⬛</div>
+                        <h3>Black Squares &amp; Missing Captions</h3>
+                        <p>Text, stickers, and filters often export as loose transparent PNG files (<code>-overlay</code>) that render as solid black squares or stay detached from your photos.</p>
+                    </article>
+                    <article class="card problem-card">
+                        <div class="card-icon">🎞️</div>
+                        <h3>Videos Split Into 10s Clips</h3>
+                        <p>Longer multi-snap videos are chopped into sequential 10-second MP4 parts, plus extracting huge multi-part ZIPs wastes tens of gigabytes of phone storage.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Restoration Capabilities -->
+        <section id="features">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-kicker">Automated Restoration</div>
+                    <h2>What MemoryFix Fixes Automatically</h2>
+                    <p>Every tool required to convert a raw export folder or ZIP parts back into a clean, chronological gallery album.</p>
+                </div>
+                <div class="grid-3">
+                    <article class="card solution-card">
+                        <div class="card-icon">🕒</div>
+                        <h3>EXIF &amp; QuickTime Date Repair</h3>
+                        <p>Writes exact capture timestamps from <code>memories_history.json</code> into JPEG EXIF <code>DateTimeOriginal</code> and MP4/QuickTime atoms with selectable UTC-to-local timezone conversion.</p>
+                    </article>
+                    <article class="card solution-card">
+                        <div class="card-icon">📍</div>
+                        <h3>GPS Map Tags + 30-Min Smart Fill</h3>
+                        <p>Embeds real latitude &amp; longitude into EXIF and MP4 ISO-6709 headers. Missing coordinates can be inferred from nearby snaps taken within 30 minutes with speed sanity checks.</p>
+                    </article>
+                    <article class="card solution-card">
+                        <div class="card-icon">🎨</div>
+                        <h3>Captions &amp; Sticker Compositing</h3>
+                        <p>Automatically pairs detached overlay PNGs to their base snaps and merges captions, text, and stickers back onto photos cleanly (with optional video frame baking).</p>
+                    </article>
+                    <article class="card solution-card">
+                        <div class="card-icon">🎬</div>
+                        <h3>Lossless 10s Video Stitching</h3>
+                        <p>Detects split multi-part video segments from the same continuous recording and merges them into seamless full-length MP4 stories.</p>
+                    </article>
+                    <article class="card solution-card">
+                        <div class="card-icon">📦</div>
+                        <h3>Zero-Unzip Multi-ZIP Streaming</h3>
+                        <p>Select one or multiple split <code>mydata~.zip</code> parts directly in Android's file picker — no extracting 20+ GB archives before restoring.</p>
+                    </article>
+                    <article class="card solution-card">
+                        <div class="card-icon">🧹</div>
+                        <h3>Smart Duplicate Cleanup</h3>
+                        <p>Identifies redundant throwback re-saves and downscaled duplicate copies across ZIP parts, optionally keeping only the best master file.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshots -->
+        <section>
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-kicker">App Preview</div>
+                    <h2>Built for Speed, Clarity &amp; Device Privacy</h2>
+                </div>
+                <div class="shots-grid">
+                    <div class="shot-card">
+                        <img src="./screenshot-01-hero.jpg" alt="MemoryFix home screen with 1-click ZIP selector" loading="lazy">
+                        <span>1-Click ZIP Selector</span>
+                    </div>
+                    <div class="shot-card">
+                        <img src="./screenshot-02-timeline.jpg" alt="Restored chronological gallery timeline dates and GPS" loading="lazy">
+                        <span>Timeline &amp; GPS Repair</span>
+                    </div>
+                    <div class="shot-card">
+                        <img src="./screenshot-03-zip.jpg" alt="Direct multi-part ZIP streaming without manual unzipping" loading="lazy">
+                        <span>Zero-Unzip Streaming</span>
+                    </div>
+                    <div class="shot-card">
+                        <img src="./screenshot-04-overlays.jpg" alt="Overlay sticker and caption compositing" loading="lazy">
+                        <span>Captions &amp; Stickers</span>
+                    </div>
+                    <div class="shot-card">
+                        <img src="./screenshot-05-stitch.jpg" alt="Stitching split 10-second video clips" loading="lazy">
+                        <span>Multi-Part Story Stitcher</span>
+                    </div>
+                    <div class="shot-card">
+                        <img src="./screenshot-06-privacy.jpg" alt="Private on-device restoration breakdown" loading="lazy">
+                        <span>On-Device &amp; Reconciled</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-kicker">3 Simple Steps</div>
+                    <h2>How to Fix Your Exported Archive Without a PC</h2>
+                </div>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="step-num">1</div>
+                        <h3>Request Official &ldquo;My Data&rdquo;</h3>
+                        <p>In Snapchat Settings &gt; My Data (or <code>accounts.snapchat.com</code>), toggle <strong>Memories</strong> and <strong>Export JSON Files</strong>, then download all ZIP parts to your Android phone.</p>
+                    </div>
+                    <div class="card">
+                        <div class="step-num">2</div>
+                        <h3>Pick ZIP(s) in MemoryFix</h3>
+                        <p>Tap <strong>Select Snapchat ZIP(s)</strong>, pick every part together, verify your scan summary, choose your local timezone, and toggle GPS, overlays, stitching, or dedup.</p>
+                    </div>
+                    <div class="card">
+                        <div class="step-num">3</div>
+                        <h3>Save &amp; Let Gallery Re-Index</h3>
+                        <p>MemoryFix saves restored media to <code>Pictures/Snapchat Memories</code>. Allow Google Photos a few minutes to re-index (or restart your phone to trigger an instant refresh).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section id="compare">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-kicker">Side-by-Side Comparison</div>
+                    <h2>How MemoryFix Compares to Alternatives</h2>
+                    <p>Compare MemoryFix against cloud web fixers, desktop Python scripts, and other mobile tools.</p>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Capability</th>
+                                <th class="highlight">MemoryFix (Android)</th>
+                                <th>Cloud Web Fixers<br><small style="font-weight:500;color:var(--muted)">(e.g. SnapSavior, SnapEasy Web)</small></th>
+                                <th>Desktop Scripts / Tools<br><small style="font-weight:500;color:var(--muted)">(e.g. All-In-One Downloader, ExifTool+FFmpeg)</small></th>
+                                <th>Other Mobile Apps<br><small style="font-weight:500;color:var(--muted)">(e.g. FixMyExport, Memport)</small></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Runs 100% Without a PC or Terminal</td>
+                                <td class="highlight yes">✓ Yes (Android App)</td>
+                                <td class="no">Browser upload</td>
+                                <td class="no">✗ Requires PC / CLI setup</td>
+                                <td class="yes">✓ Mobile app</td>
+                            </tr>
+                            <tr>
+                                <td>Media Stays On-Device (No Cloud Upload)</td>
+                                <td class="highlight yes">✓ Yes — zero server uploads</td>
+                                <td class="no">✗ Uploads gigabytes online</td>
+                                <td class="yes">✓ Local computer</td>
+                                <td class="yes">✓ Mostly local</td>
+                            </tr>
+                            <tr>
+                                <td>Direct Multi-Part ZIP Streaming</td>
+                                <td class="highlight yes">✓ No manual unzipping</td>
+                                <td class="no">Upload limits / slow</td>
+                                <td class="no">Requires unzipping / disk copy</td>
+                                <td class="no">Varies by app</td>
+                            </tr>
+                            <tr>
+                                <td>EXIF &amp; MP4 Dates + Timezone Offset</td>
+                                <td class="highlight yes">✓ Full UTC-to-local picker</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="yes">✓ Via ExifTool</td>
+                                <td class="yes">✓ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>30-Min Smart GPS Proximity Fill</td>
+                                <td class="highlight yes">✓ Built-in with speed checks</td>
+                                <td class="no">✗ Raw JSON GPS only</td>
+                                <td class="no">✗ Raw JSON GPS only</td>
+                                <td class="no">Raw JSON GPS only</td>
+                            </tr>
+                            <tr>
+                                <td>Stitch 10s Multi-Part Video Clips</td>
+                                <td class="highlight yes">✓ Lossless auto-stitch</td>
+                                <td class="yes">Partial</td>
+                                <td class="yes">Requires FFmpeg setup</td>
+                                <td class="no">Limited / varies</td>
+                            </tr>
+                            <tr>
+                                <td>Caption &amp; Sticker Overlay Merging</td>
+                                <td class="highlight yes">✓ Photo + optional video</td>
+                                <td class="yes">✓ Yes</td>
+                                <td class="yes">Requires Pillow / FFmpeg</td>
+                                <td class="yes">✓ Yes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep-Dive Topic Guides -->
+        <section id="guides">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-kicker">Troubleshooting Guides</div>
+                    <h2>Step-by-Step Guides for Specific Export Issues</h2>
+                </div>
+                <div class="grid-3">
+                    <a class="card guide-link" href="./fix-snapchat-dates-google-photos.html">
+                        <h3>Fix Wrong &ldquo;Today&rdquo; Dates in Google Photos</h3>
+                        <p>Understand why <code>memories_history.json</code> timestamps disappear on export and how EXIF + QuickTime injection fixes your Google Photos &amp; Samsung Gallery timeline.</p>
+                        <span class="guide-cta">Read Date &amp; GPS Guide →</span>
+                    </a>
+                    <a class="card guide-link" href="./merge-overlays-stitch-split-videos.html">
+                        <h3>Merge Caption PNGs &amp; Stitch 10s Split Videos</h3>
+                        <p>Stop seeing loose transparent black-square overlays and broken 10-second video clips. Learn how lossless remuxing and frame-matched compositing restore stories.</p>
+                        <span class="guide-cta">Read Overlays &amp; Video Guide →</span>
+                    </a>
+                    <a class="card guide-link" href="./mydata-zip-guide-no-pc.html">
+                        <h3>Fix <code>mydata~.zip</code> on Android Without a PC</h3>
+                        <p>Save 20+ GB of phone storage by streaming multi-part export ZIPs directly into MemoryFix without running Python scripts or desktop unzip tools.</p>
+                        <span class="guide-cta">Read No-PC ZIP Guide →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-kicker">FAQ</div>
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>Why do all my exported Snapchat photos show today's date in Google Photos?</summary>
+                        <p>Snapchat omits standard EXIF capture timestamps from exported JPEGs and MP4s and places them inside <code>memories_history.json</code>. Gallery apps only read internal EXIF/QuickTime metadata, so they fall back to the day you downloaded the files. MemoryFix injects the real timestamps (converted to your chosen timezone) back into every file.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Why didn't Google Photos show the fixed dates immediately?</summary>
+                        <p>Restored media saves to <code>Internal Storage &gt; Pictures &gt; Snapchat Memories</code>. Gallery apps like Google Photos can take a few minutes to finish re-indexing newly written EXIF dates and locations. Wait briefly before checking your timeline—restarting your phone also triggers an immediate MediaStore refresh. Also ensure this folder is enabled under <strong>Google Photos &gt; Settings &gt; Backup &gt; Device folders</strong>.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Does MemoryFix upload my photos or ask for my Snapchat password?</summary>
+                        <p>No. MemoryFix only processes official data ZIP archives or folders you already downloaded from Snapchat. Your ZIPs, photos, and videos never leave your Android phone.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What is included for free vs. Lifetime Pro?</summary>
+                        <p>You can restore up to 2,500 memories per batch for free (supported by ads, with optional rewarded-ad unlocks for Pro enhancements). A one-time Lifetime Pro purchase removes all batch limits and ads forever—no monthly subscription.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div>&copy; 2026 apadev232228 • MemoryFix</div>
+                <div class="footer-links">
+                    <a href="https://play.google.com/store/apps/details?id=com.apadev.memoryfix" target="_blank" rel="noopener noreferrer">Google Play</a>
+                    <a href="./fix-snapchat-dates-google-photos.html">Fix Dates Guide</a>
+                    <a href="./merge-overlays-stitch-split-videos.html">Overlays &amp; Videos</a>
+                    <a href="./mydata-zip-guide-no-pc.html">No-PC ZIP Guide</a>
+                    <a href="./privacy.html">Privacy Policy</a>
+                    <a href="./privacy.html#deletion">Data Deletion</a>
+                    <a href="./llms.txt">llms.txt</a>
+                    <a href="mailto:apadev232228@gmail.com">Support</a>
+                </div>
+            </div>
+            <div class="disclaimer">
+                <strong>Trademark &amp; Affiliation Disclaimer:</strong> MemoryFix is an independent utility created to help users restore metadata on their own personally exported archive files. MemoryFix is not affiliated with, sponsored by, endorsed by, or associated with Snap Inc. (Snapchat), Google LLC (Google Photos), or Apple Inc. (Apple Photos). &ldquo;Snapchat&rdquo; is a registered trademark of Snap Inc.; &ldquo;Google Photos&rdquo; is a registered trademark of Google LLC; &ldquo;Apple Photos&rdquo; is a registered trademark of Apple Inc. Third-party tool names (such as FixMyExport, Memport, SnapSavior, SnapEasy, All-In-One-Snapchat-Downloader, ExifTool, and FFmpeg) belong to their respective owners and are cited solely for factual comparison under nominative fair use.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

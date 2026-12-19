@@ -1,0 +1,39 @@
+# MemoryFix — Exported Snapchat Memories Timeline & EXIF Fixer (Android)
+
+> An independent, on-device Android utility (`com.apadev.memoryfix`) that restores original EXIF capture dates, GPS locations, caption/sticker overlays, and stitched multi-part videos directly from official exported Snapchat `mydata~.zip` archives (`memories_history.json`) without requiring a PC, Python scripts, Snapchat login, or uploading personal photos to cloud servers.
+
+## Quick Facts
+- **App Name:** MemoryFix (Google Play title: MemoryFix: Fix Photos Timeline)
+- **Package ID:** `com.apadev.memoryfix`
+- **Platform:** Android 8.0+ (API 26+)
+- **Latest Version:** 1.0.16 (localized across 27 language resource sets)
+- **Google Play Store:** https://play.google.com/store/apps/details?id=com.apadev.memoryfix
+- **Official Website:** https://apadev232228-commits.github.io/MemoryFix/
+- **Guides:**
+  - Fix Wrong Dates from Snapchat Exports in Google Photos: https://apadev232228-commits.github.io/MemoryFix/fix-snapchat-dates-google-photos.html
+  - Merge Caption Overlays & Stitch 10-Second Split Videos: https://apadev232228-commits.github.io/MemoryFix/merge-overlays-stitch-split-videos.html
+  - Fix `mydata~.zip` on Android Without a PC or Manual Unzipping: https://apadev232228-commits.github.io/MemoryFix/mydata-zip-guide-no-pc.html
+- **Privacy Policy & Data Deletion:** https://apadev232228-commits.github.io/MemoryFix/privacy.html
+- **Developer Contact:** apadev232228@gmail.com
+- **Pricing Model:** Free up to 2,500 memories per batch (ad-supported, with optional rewarded-ad unlocks for Pro enhancements); optional one-time Lifetime Pro upgrade removes batch limits and all ads. No recurring subscription.
+
+## Core Problems Solved
+1. **Wrong "Today" Dates in Google Photos & Gallery Apps:** Snapchat's "My Data" export omits internal EXIF/QuickTime timestamps from JPEGs and MP4s and stores them separately in `memories_history.json`. MemoryFix injects exact capture timestamps (with local timezone conversion from UTC) directly into EXIF `DateTimeOriginal` and MP4/QuickTime creation atoms.
+2. **Missing GPS Map Coordinates:** Embeds latitude and longitude tags into JPEG EXIF GPS tags and MP4 ISO-6709 headers, plus optional 30-minute surrounding proximity inference with travel-speed sanity checks when an individual snap lacks coordinates.
+3. **Separated Overlays & "Black Square" PNGs:** Automatically matches separated transparent caption/sticker PNG overlays (`-overlay`) to base photos and composites them back cleanly (plus optional frame-by-frame video overlay baking).
+4. **Fragmented 10-Second Split Videos:** Detects sequential multi-part snap clips and losslessly stitches them into continuous MP4 video stories.
+5. **Double Storage Usage from Unzipping:** Streams directly from multi-part `mydata~.zip` archives without requiring users to unpack huge archives first.
+6. **Duplicate Throwback Re-Saves:** Identifies identical duplicate copies across multi-ZIP exports and optionally retains only the best version.
+
+## Market Comparison
+- **Vs. Cloud Web Fixers (e.g., SnapSavior, SnapEasy Web):** Web tools typically ask users to upload gigabytes of personal photos and videos to external servers. MemoryFix processes all ZIP archives, photos, and videos strictly locally on the user's Android device.
+- **Vs. Desktop Scripts & GUI Tools (e.g., All-In-One-Snapchat-Downloader, Python + ExifTool + FFmpeg):** Desktop solutions require a Windows/Mac computer, unpacking large ZIPs, or installing FFmpeg/ExifTool dependencies. MemoryFix runs directly on Android in one tap from the raw ZIP(s).
+- **Vs. Other Mobile Export Tools (e.g., FixMyExport, Memport):** MemoryFix focuses on zero-unzip multi-part ZIP streaming on Android, lossless 10-second multi-part clip stitching, smart 30-minute GPS interpolation, duplicate cleanup, and direct MediaStore indexing into `Pictures/Snapchat Memories` with 27 language localizations.
+
+## Privacy & Data Transparency
+- **Stays strictly on-device:** Exported ZIP archives, photos, videos, captions, GPS metadata, and `memories_history.json` are processed 100% locally on Android and never uploaded. No Snapchat login or account required.
+- **What uses internet (standard Google SDKs):** Free mode uses **Google AdMob** (with EU/UK UMP GDPR consent; removed with one-time Lifetime Pro), **Firebase Analytics/Crashlytics/Remote Config** for anonymous app telemetry and crash fixes (no filenames, photos, or GPS coordinates), and **Google Play Billing**. Optional in-app feedback sends anonymous summary counts (and diagnostic logs only if toggled on).
+
+## Important Notes & Disclaimers
+- **Gallery Re-Indexing Delay:** After restoration completes to `Internal Storage > Pictures > Snapchat Memories`, apps such as Google Photos may take a few minutes to re-index updated EXIF metadata; restarting the device can trigger an immediate MediaStore refresh.
+- **Trademark Notice:** MemoryFix is an independent utility and is not affiliated with, sponsored by, or endorsed by Snap Inc. (Snapchat), Google LLC (Google Photos), or Apple Inc. (Apple Photos).

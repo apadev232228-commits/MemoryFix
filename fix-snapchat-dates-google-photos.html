@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Fix Wrong Dates in Google Photos from Snapchat Export (memories_history.json) — MemoryFix</title>
+    <meta name="description" content="Exported Snapchat Memories showing today's date in Google Photos? Learn how memories_history.json stores your real timestamps &amp; GPS, and how MemoryFix restores EXIF dates on Android.">
+    <meta name="keywords" content="snapchat memories wrong date google photos, snapchat export shows today's date, memories_history.json exif fix, restore snapchat gps location google photos, fix exif date android">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://apadev232228-commits.github.io/MemoryFix/fix-snapchat-dates-google-photos.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MemoryFix">
+    <meta property="og:title" content="Fix Wrong Dates in Google Photos from Snapchat Export">
+    <meta property="og:description" content="Restore true EXIF DateTimeOriginal, MP4 QuickTime creation tags, and GPS map coordinates from memories_history.json directly on Android.">
+    <meta property="og:url" content="https://apadev232228-commits.github.io/MemoryFix/fix-snapchat-dates-google-photos.html">
+    <meta property="og:image" content="https://apadev232228-commits.github.io/MemoryFix/feature-graphic.jpg">
+
+    <link rel="icon" type="image/png" sizes="512x512" href="./app-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <style>
+        :root {
+            --bg-page: #F8FAFC; --bg-surface: #FFFFFF; --bg-card: #F1F5F9; --bg-pill: rgba(109,40,217,0.10);
+            --border: #E2E8F0; --text: #0F172A; --muted: #475569; --subtle: #64748B; --primary: #6D28D9; --accent: #059669;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-page: #0B0E14; --bg-surface: #141923; --bg-card: #1B2230; --bg-pill: rgba(124,77,255,0.18);
+                --border: #252E40; --text: #F1F5F9; --muted: #94A3B8; --subtle: #64748B; --primary: #8B5CF6; --accent: #00E676;
+            }
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-page); color: var(--text); line-height: 1.65; }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+        .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg-page) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+        .nav-row { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 12px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none !important; }
+        .brand img { width: 34px; height: 34px; border-radius: 9px; }
+        .btn-play { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #6D28D9, #7C4DFF); color: #fff !important; font-weight: 700; font-size: 0.9rem; padding: 10px 18px; border-radius: 999px; text-decoration: none !important; }
+        .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px; padding: clamp(22px, 4vw, 40px); margin: 32px auto; }
+        .pill { display: inline-block; background: var(--bg-pill); color: var(--primary); font-weight: 700; font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+        h1 { font-size: clamp(1.65rem, 3.6vw, 2.25rem); line-height: 1.2; margin-bottom: 14px; }
+        h2 { font-size: 1.25rem; margin: 26px 0 10px; }
+        p, li { color: var(--muted); margin-bottom: 10px; }
+        ul, ol { padding-left: 22px; margin-bottom: 14px; }
+        code { font-family: ui-monospace, monospace; background: var(--bg-card); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; color: var(--text); }
+        .tip { background: var(--bg-card); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 10px; margin: 18px 0; }
+        .tip strong { color: var(--text); }
+        footer { text-align: center; padding: 24px 20px 44px; color: var(--subtle); font-size: 0.84rem; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-row">
+            <a class="brand" href="./"><img src="./app-icon.png" alt="MemoryFix icon"><span>MemoryFix</span></a>
+            <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.apadev.memoryfix&referrer=utm_source%3Dseo_dates_guide%26utm_medium%3Dorganic_web" target="_blank" rel="noopener noreferrer">Get MemoryFix</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="card">
+            <span class="pill">📅 Dates &amp; GPS Metadata Guide</span>
+            <h1>Why Exported Snapchat Memories Show Today's Date in Google Photos (and How to Fix Them)</h1>
+            <p>If you downloaded your <strong>My Data</strong> ZIP archive from Snapchat and opened or uploaded the files to Google Photos, you probably saw years of 2017–2025 photos and videos piled under <strong>&ldquo;Today&rdquo;</strong> with no map locations.</p>
+
+            <h2>What Actually Happened Inside Your Export ZIP</h2>
+            <ul>
+                <li><strong>External JSON instead of EXIF:</strong> Snapchat stores exact UTC capture dates and GPS coordinates inside <code>memories_history.json</code> instead of embedding them in the JPEG EXIF or MP4 metadata atoms.</li>
+                <li><strong>Download timestamp overwrite:</strong> When unzipped or copied, Android file timestamps become today's date, which Google Photos, Samsung Gallery, and Apple Photos fall back to whenever EXIF <code>DateTimeOriginal</code> or QuickTime creation tags are missing.</li>
+                <li><strong>Missing GPS map pins:</strong> Without latitude/longitude written into EXIF GPS and MP4 ISO-6709 headers, your memories never appear on your photo map.</li>
+            </ul>
+
+            <h2>How MemoryFix Repairs Your Gallery Timeline on Android</h2>
+            <ol>
+                <li><strong>Reads <code>memories_history.json</code> (and HTML fallback):</strong> Matches each photo and video in your <code>mydata~.zip</code> directly—no manual unzipping or desktop <code>ExifTool</code> commands required.</li>
+                <li><strong>Converts UTC to your local timezone:</strong> Lets you choose your exact timezone so late-night snaps don't drift onto the wrong day.</li>
+                <li><strong>Writes real EXIF &amp; MP4 atoms:</strong> Patches photo EXIF tags and video QuickTime/MP4 creation timestamps plus GPS coordinates directly into the output files in <code>Pictures/Snapchat Memories</code>.</li>
+                <li><strong>Optional 30-Minute Smart GPS Fill:</strong> Infers nearby coordinates (within 30 minutes, with travel-speed sanity checks) when individual snaps lack GPS metadata.</li>
+            </ol>
+
+            <div class="tip">
+                <strong>Important tip for Google Photos users:</strong> After MemoryFix finishes restoring your files, gallery apps like Google Photos can take a few minutes to re-index the updated EXIF dates and locations. Wait a short while before checking your timeline—or restart your phone to trigger an immediate MediaStore refresh. Also verify <code>Google Photos &gt; Settings &gt; Backup &gt; Device folders</code> has <code>Snapchat Memories</code> enabled.
+            </div>
+
+            <p><a class="btn-play" href="https://play.google.com/store/apps/details?id=com.apadev.memoryfix&referrer=utm_source%3Dseo_dates_guide_cta%26utm_medium%3Dorganic_web" target="_blank" rel="noopener noreferrer">Download MemoryFix on Google Play</a> &nbsp; <a href="./merge-overlays-stitch-split-videos.html">Next: Merge Overlays &amp; Stitch 10s Videos →</a></p>
+        </article>
+    </main>
+
+    <footer>
+        <p><a href="./">Home</a> • <a href="./merge-overlays-stitch-split-videos.html">Overlays &amp; Split Videos</a> • <a href="./mydata-zip-guide-no-pc.html">No-PC ZIP Guide</a> • <a href="./privacy.html">Privacy Policy</a></p>
+        <p style="margin-top:8px;">MemoryFix is an independent utility not affiliated with Snap Inc. (Snapchat) or Google LLC (Google Photos).</p>
+    </footer>
+</body>
+</html>

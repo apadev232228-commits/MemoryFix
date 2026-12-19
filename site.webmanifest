@@ -1,0 +1,15 @@
+{
+  "name": "MemoryFix: Restore Photos & Exported Timeline",
+  "short_name": "MemoryFix",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0D1017",
+  "theme_color": "#7C4DFF",
+  "icons": [
+    {
+      "src": "./app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

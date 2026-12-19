@@ -1,0 +1,6 @@
+# Allow search engines and AI search/answer crawlers to index product info and guides
+User-agent: *
+Allow: /
+
+# LLM summary: https://apadev232228-commits.github.io/MemoryFix/llms.txt
+Sitemap: https://apadev232228-commits.github.io/MemoryFix/sitemap.xml
